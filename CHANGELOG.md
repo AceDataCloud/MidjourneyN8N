@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Correct the General Application key setup instructions in the packaged README.
+
 ## 0.1.2 — 2026-11-28
 
 - Show Midjourney as the node name and use the matching service name in credentials.
