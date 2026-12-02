@@ -2,7 +2,7 @@
 
 ## 0.1.3
 
-- Correct the General Application key setup instructions in the packaged README.
+- Correct the General Application key setup instructions in the packaged README. Clarify the existing service access requirement.
 
 ## 0.1.2 — 2026-11-28
 
