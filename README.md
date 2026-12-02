@@ -19,7 +19,7 @@ Midjourney service access is restricted; this package requires an application th
 Sign in to Applications and copy the API key from the General Application card.
 
 1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen&utm_content=midjourneyn8n_readme_api_key).
-2. Open **General application** and copy its API key, or choose **Manage Keys → Create** for a separate n8n key.
+2. Find **General application**. If no key is shown on the card, select **Create API Key** first. Then copy its API key, or choose **Manage Keys → Create** for a separate n8n key.
 3. Check Midjourney access, current pricing and balance. If **Allowed APIs** is enabled, include both `/midjourney/imagine` and `/midjourney/tasks`.
 
 ![Copy a key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/MidjourneyDify/69ee2ae3ebc005adad09872690b9808df3609505/_assets/tutorial/get-api-key-en.png)
