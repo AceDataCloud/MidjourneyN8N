@@ -14,6 +14,8 @@ In self-hosted n8n, sign in as an owner or admin. Open **Settings → Community 
 
 ### 2. Get an API key with Midjourney access
 
+Midjourney service access is restricted; this package requires an application that already has access.
+
 Sign in to Applications and copy the API key from the General Application card.
 
 1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen&utm_content=midjourneyn8n_readme_api_key).
