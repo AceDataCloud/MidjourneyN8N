@@ -1,6 +1,6 @@
 # Midjourney for n8n: first image
 
-Generate one Midjourney image grid, then query the same task until it finishes. This community package connects only Midjourney through Ace Data Cloud. The screenshots below show an actual self-hosted n8n 2.42.3 instance in English. n8n Creator Portal verification is pending.
+Generate a Midjourney image grid or transform an existing image, then query the same task until it finishes. This community package connects only Midjourney through Ace Data Cloud. The screenshots below show an actual self-hosted n8n 2.42.3 instance in English. n8n Creator Portal verification is pending.
 
 **Package:** `@acedatacloud/n8n-nodes-midjourney` · [Midjourney Imagine API and pricing](https://platform.acedata.cloud/documents/midjourney-imagine?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen&utm_content=midjourneyn8n_readme_documents_midjourney_imagine) · [Source](https://github.com/AceDataCloud/MidjourneyN8N)
 
@@ -56,13 +56,17 @@ Check current version 8.2 Fast pricing and account balance before executing. Kee
 
 ### 5. Confirm the result and charge
 
-Open **Get Task** output. Continue only when `status=succeeded`, `finished=true` and `successful=true`; then open the returned `imageUrls`. Midjourney Imagine creates a 2×2 grid. `image_url` is the preview; `raw_image_url` is the larger original when present. If the task is still processing, **do not rerun the full workflow**: it would create another paid image. Use the [query-only workflow](https://github.com/AceDataCloud/MidjourneyN8N/raw/refs/heads/main/examples/query-existing-task.json) with the original ID. The [bounded polling workflow](https://github.com/AceDataCloud/MidjourneyN8N/raw/refs/heads/main/examples/generate-and-wait.json) queries that ID for up to 30 minutes without creating another task.
+Open **Get Task** output. Continue only when `status=succeeded`, `finished=true` and `successful=true`; then open the returned `imageUrls`. A successful image requires a numeric completion time and a documented image URL, and the response must match the requested task ID. Midjourney Imagine creates a 2×2 grid. `image_url` is the preview; `raw_image_url` is the larger original when present. If the task is still processing, **do not rerun the full workflow**: it would create another paid image. Use the [query-only workflow](https://github.com/AceDataCloud/MidjourneyN8N/raw/refs/heads/main/examples/query-existing-task.json) with the original ID. The [bounded polling workflow](https://github.com/AceDataCloud/MidjourneyN8N/raw/refs/heads/main/examples/generate-and-wait.json) queries that ID for up to 30 minutes without creating another task.
 
 Compare the task's trace ID and execution time with [Ace Data Cloud usage history](https://platform.acedata.cloud/console?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen&utm_content=midjourneyn8n_readme_console). Any `cost.amount` is in **Credits**, not USD. Price depends on version, mode and your account package. A previous version 8.2 Fast image succeeded in Dify and deducted `0.27 Credits` under that test account; it is not a call made by this n8n package. A credentialed n8n result and bill have not yet been verified for this release.
 
 ## Other options and troubleshooting
 
-Version and mode change price. Version 8.1 does not support Turbo. Prompt flags such as `--ar 1:1` belong inside the prompt text. **Task → Get Many** queries up to 50 existing IDs without generation. Upscale, variation, edit and video generation are separate billable operations and are not exposed by this first release without separate n8n validation.
+Version and mode change price. Version 8.1 does not support Turbo or the Quality option. Prompt flags such as `--ar 1:1` belong inside the prompt text. **Options** can set HD, quality, translation, split images and the style-reference or moodboard indicators; keep these fields consistent with any matching prompt flags, and check the current price before running.
+
+To continue from a completed image, use **Image → Transform**. Copy `data.image_id` into **Image ID**, and choose an exact value from that result's `data.actions`, such as `upscale1`, `variation2` or `reroll`. The image ID is not the task ID. `variation_region` also requires a mask in **Options**; an optional prompt can describe the changed region. [Import the transform example](https://github.com/AceDataCloud/MidjourneyN8N/raw/refs/heads/main/examples/transform-and-query.json), replace its placeholder with an existing image ID and a supported action, and assign your credential to both nodes. Transform is a separate paid request and returns a new task ID; query that new ID without resubmitting. A follow-up can inherit the original image's mode and price tier, so a new mode setting does not guarantee a lower price.
+
+**Task → Get Many** queries up to 50 existing image task IDs without generation. Task normalization is intended for image results from Imagine or Transform. Separate Edits, Describe and Video endpoints are not exposed by this package yet. A credentialed n8n transform, final image and matching charge have not been verified for this release.
 
 | What you see | What to check |
 | --- | --- |
@@ -74,3 +78,5 @@ Version and mode change price. Version 8.1 does not support Turbo. Prompt flags 
 | Image link fails | Wait for terminal success, then open the returned URL directly. |
 
 Each input item can create one paid task. The node does not automatically retry or follow HTTP redirects, and task output omits known credential, request and internal routing fields. [Privacy](https://github.com/AceDataCloud/MidjourneyN8N/blob/main/PRIVACY.md) · [Report an issue](https://github.com/AceDataCloud/MidjourneyN8N/issues) · dev@acedata.cloud
+
+The node and credential use the Midjourney service artwork already used by the Ace Data Cloud Dify integration; see [asset provenance](https://github.com/AceDataCloud/MidjourneyN8N/blob/main/assets/README.md).

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5
+
+- Read documented flat task results, require a completed image, and check task identity for single and batch queries.
+- Add actions on an existing image, explicit Imagine options and a transform-and-query example. Preserve the existing Imagine request by default.
+- Replace the generic video icon with the existing Midjourney service artwork for the node and credential.
+
 ## 0.1.4
 
 - Clarify how to create the first API key from the General application card.
