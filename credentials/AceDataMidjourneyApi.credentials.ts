@@ -4,7 +4,7 @@ export class AceDataMidjourneyApi implements ICredentialType {
   name = 'aceDataMidjourneyApi';
   displayName = 'Midjourney API';
   documentationUrl = 'https://github.com/AceDataCloud/MidjourneyN8N#credentials';
-  icon = 'file:../nodes/Midjourney/icon.svg' as const;
+  icon = 'file:../nodes/Midjourney/icon.png' as const;
   properties: INodeProperties[] = [{
     displayName: 'API Token', name: 'apiToken', type: 'string',
     typeOptions: { password: true }, default: '', required: true,
